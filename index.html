@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DadCoin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(to bottom, #bae6fd, #86efac);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+    header h1 {
+      color: #166534;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    header .socials a {
+      margin-left: 1rem;
+      font-size: 1.5rem;
+      color: #166534;
+      text-decoration: none;
+      transition: all 0.3s;
+      animation: pulse 2s infinite;
+    }
+    header .socials a:hover {
+      color: #ff0000;
+      transform: scale(1.2);
+      text-shadow: 0 0 8px #ff0000;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      position: relative;
+      z-index: 5;
+    }
+    main h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #14532d;
+      margin-bottom: 1rem;
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.2);
+    }
+    main p {
+      max-width: 600px;
+      color: #166534;
+      margin-bottom: 2rem;
+    }
+    .moonshot-btn {
+      background: #166534;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 20px;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .moonshot-btn:hover {
+      background: #14532d;
+      box-shadow: 0 0 20px #ff0000;
+      transform: scale(1.05);
+    }
+    .grass {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background: #166534;
+      border-top-left-radius: 40%;
+      border-top-right-radius: 40%;
+      z-index: 3;
+    }
+    .coin {
+      position: fixed;
+      top: -50px;
+      font-size: 28px;
+      animation: fall 8s linear infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-100px); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 1; }
+    }
+    .cloud {
+      position: absolute;
+      font-size: 60px;
+      animation: float 20s linear infinite;
+      z-index: 2;
+    }
+    .cloud.right {
+      right: 20px;
+      top: 100px;
+      animation: float-reverse 25s linear infinite;
+    }
+    .cloud.colorful { color: #ffcc00; }
+    .rain {
+      position: fixed;
+      width: 2px;
+      height: 15px;
+      background: #00f;
+      opacity: 0.6;
+      animation: rainFall linear infinite;
+      z-index: 1;
+    }
+    @keyframes rainFall {
+      0% { transform: translateY(-20px); }
+      100% { transform: translateY(110vh); }
+    }
+    @keyframes float {
+      0%,100% { transform: translateX(0); }
+      50% { transform: translateX(50px); }
+    }
+    @keyframes float-reverse {
+      0%,100% { transform: translateX(0); }
+      50% { transform: translateX(-60px); }
+    }
+    footer {
+      background: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 1rem;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+    footer a { margin: 0 10px; color: #166534; text-decoration: none; }
+    footer a:hover { color: #ff0000; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌿 DadCoin</h1>
+    <div class="socials">
+      <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-discord"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </header>
+  <main>
+    <h2>The Future is DadCoin 💰</h2>
+    <p>Join the funniest and most powerful meme coin community. DadCoin is here to make crypto wholesome and unstoppable.</p>
+    <a href="https://moonshot.com/J5aCqfdweWirRsgdpE8UzoFVtkncNaHu59iAELSKmoon" target="_blank" class="moonshot-btn">🚀 Go to Moonshot</a>
+  </main>
+  <div class="grass"></div>
+
+  <!-- Falling Coins -->
+  <script>
+    for(let i=0;i<25;i++){
+      const coin = document.createElement('div');
+      coin.className = 'coin';
+      coin.textContent = '🪙';
+      coin.style.left = Math.random()*100 + 'vw';
+      coin.style.animationDelay = Math.random()*8 + 's';
+      coin.style.fontSize = (20 + Math.random()*20) + 'px';
+      document.body.appendChild(coin);
+    }
+
+    // Rain effect
+    for(let i=0;i<100;i++){
+      const drop = document.createElement('div');
+      drop.className = 'rain';
+      drop.style.left = Math.random()*100 + 'vw';
+      drop.style.animationDuration = 2 + Math.random()*3 + 's';
+      drop.style.animationDelay = Math.random()*5 + 's';
+      document.body.appendChild(drop);
+    }
+  </script>
+
+  <!-- Clouds -->
+  <div class="cloud" style="top:50px; left:30px;">☁️</div>
+  <div class="cloud right colorful">☁️</div>
+  <div class="cloud" style="top:120px; left:200px; color:#ffffff">☁️</div>
+
+  <footer>
+    © 2025 DadCoin. All Rights Reserved. |
+    <a href="#">Home</a> |
+    <a href="#">About</a> |
+    <a href="#">Contact</a>
+  </footer>
+</body>
+</html>
+
